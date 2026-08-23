@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Larong Pangkaisipan para sa Buwan ng Wika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C1410;
+    --ink-2:#241A14;
+    --maroon:#7A1F2B;
+    --maroon-2:#5E1621;
+    --gold:#E4B54A;
+    --gold-2:#F4D57E;
+    --cream:#EDE0C8;
+    --cream-2:#F7EFDD;
+    --blue:#1B3A6B;
+    --green-ok:#3E7A4C;
+    --shadow: 0 20px 50px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%; overscroll-behavior:none;}
+  body{
+    margin:0;
+    height:100vh;
+    height:100dvh;
+    background:
+      radial-gradient(circle at 50% -10%, #2c1f16 0%, var(--ink) 55%),
+      var(--ink);
+    color:var(--cream-2);
+    font-family:'Space Grotesk', sans-serif;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .display{font-family:'Fraunces', serif;}
+
+  /* woven border frame */
+  .weave-frame{
+    position:fixed; inset:0; pointer-events:none; z-index:1;
+    box-shadow: inset 0 0 0 10px var(--ink), inset 0 0 0 14px var(--gold);
+  }
+  .weave-frame::before{
+    content:""; position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(45deg, rgba(228,181,74,.10) 0 8px, rgba(122,31,43,.10) 8px 16px);
+    -webkit-mask: linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    padding:14px;
+    opacity:.9;
+  }
+
+  .app{position:relative; z-index:2; height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden;}
+
+  /* ============ LANGUAGE TOGGLE ============ */
+  #btn-lang{
+    position:fixed; top:18px; right:18px; z-index:60;
+    display:flex; align-items:center; gap:8px;
+    padding:9px 16px; border-radius:999px; cursor:pointer;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:.82rem;
+    color:var(--ink); border:2px solid var(--gold);
+    background: linear-gradient(180deg, var(--gold-2), var(--gold));
+    box-shadow: 0 8px 18px rgba(0,0,0,.35);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  #btn-lang:hover{ transform:translateY(-2px); box-shadow:0 12px 22px rgba(0,0,0,.45); }
+  #btn-lang:active{ transform:translateY(0) scale(.97); }
+  @media (max-width:480px){
+    #btn-lang{ top:10px; right:10px; padding:7px 12px; font-size:.72rem; }
+  }
+
+  /* ============ TITLE SCREEN ============ */
+  #screen-title{
+    flex:1; min-height:0; display:flex; align-items:center; justify-content:center;
+    padding:clamp(16px,4vh,40px) 20px; text-align:center; position:relative;
+    overflow:hidden;
+  }
+  .sun{
+    position:absolute; width:min(560px, 70vh); height:min(560px, 70vh); border-radius:50%;
+    background: radial-gradient(circle, rgba(228,181,74,.16) 0%, rgba(228,181,74,0) 70%);
+    animation: spin 40s linear infinite;
+    top:50%; left:50%; transform:translate(-50%,-50%);
+    z-index:0;
+  }
+  .sun svg{width:100%;height:100%;opacity:.5;}
+  @keyframes spin{ to{ transform:translate(-50%,-50%) rotate(360deg);} }
+
+  .title-card{ position:relative; z-index:1; max-width:720px; }
+  .eyebrow{
+    letter-spacing:.35em; text-transform:uppercase; font-size:clamp(.6rem,1.4vh,.72rem);
+    color:var(--gold-2); margin-bottom:clamp(8px,2vh,18px); font-weight:600;
+  }
+  .eyebrow::before, .eyebrow::after{ content:"✦"; margin:0 10px; color:var(--maroon-2); }
+  h1.game-title{
+    font-size:clamp(1.8rem, 5.5vh, 4.2rem);
+    line-height:1.05; margin:0 0 10px;
+    color:var(--cream-2);
+    font-weight:900;
+  }
+  h1.game-title .accent{ color:var(--gold); font-style:italic; font-weight:600; }
+  .subtitle{
+    font-size:clamp(.85rem,2vh,1.05rem); color:#cbb99a; max-width:520px; margin:0 auto clamp(16px,3vh,34px);
+    line-height:1.6;
+  }
+  .btn{
+    appearance:none; border:none; cursor:pointer; font-family:'Space Grotesk',sans-serif;
+    font-weight:600; letter-spacing:.02em; border-radius:999px;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:active{ transform: translateY(1px) scale(.98); }
+  .btn-primary{
+    padding:16px 42px; font-size:1.05rem; color:var(--ink);
+    background: linear-gradient(180deg, var(--gold-2), var(--gold));
+    box-shadow: 0 10px 24px rgba(228,181,74,.28), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .btn-primary:hover{ box-shadow: 0 14px 30px rgba(228,181,74,.4), inset 0 1px 0 rgba(255,255,255,.5); }
+  .seal-note{
+    margin-top:clamp(10px,2vh,22px); font-size:.78rem; color:#9c8a6d; letter-spacing:.04em;
+  }
+
+  /* ============ BOX SELECTION SCREEN ============ */
+  #screen-boxes{
+    display:none; flex:1; min-height:0; flex-direction:column;
+    padding:clamp(12px,2.5vh,26px) clamp(12px,3vw,22px);
+    overflow:hidden;
+  }
+  .boxes-header{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px; flex-wrap:wrap; max-width:1100px; margin:0 auto clamp(10px,2vh,26px); width:100%;
+    flex:0 0 auto;
+  }
+  .boxes-header h2{
+    font-family:'Fraunces',serif; font-weight:700; font-size:clamp(1.1rem,2.6vh,1.5rem); margin:0;
+    color:var(--gold-2);
+  }
+  .progress-pill{
+    font-size:.85rem; color:var(--cream-2); background:rgba(228,181,74,.12);
+    border:1px solid rgba(228,181,74,.35); padding:7px 16px; border-radius:999px;
+    white-space:nowrap;
+  }
+  .btn-ghost{
+    padding:10px 20px; font-size:.85rem; color:var(--gold-2);
+    background:transparent; border:1px solid rgba(228,181,74,.5) !important;
+    border-radius:999px;
+  }
+  .btn-ghost:hover{ background:rgba(228,181,74,.1); }
+
+  .box-grid{
+    flex:1 1 auto; min-height:0;
+    display:grid;
+    grid-template-columns: repeat(var(--cols, 5), minmax(0,1fr));
+    grid-template-rows: repeat(var(--rows, 4), minmax(0,1fr));
+    gap:clamp(6px, 1.4vh, 18px);
+    max-width:1100px; margin:0 auto; width:100%; height:100%;
+    align-content:stretch; justify-content:stretch;
+  }
+  @media (max-width: 860px){ .box-grid{ --cols:4; --rows:5; } }
+  @media (max-width: 560px){ .box-grid{ --cols:4; --rows:5; } }
+  @media (max-width: 420px){ .box-grid{ --cols:3; --rows:7; } }
+
+  .kahon{
+    position:relative; width:100%; height:100%; min-height:0; border-radius:10px; cursor:pointer;
+    background:
+      repeating-linear-gradient(45deg, var(--maroon) 0 10px, var(--maroon-2) 10px 20px);
+    border:2px solid var(--gold);
+    box-shadow: 0 8px 18px rgba(0,0,0,.35), inset 0 0 0 3px rgba(0,0,0,.25);
+    display:flex; align-items:center; justify-content:center;
+    transition: transform .18s ease, box-shadow .18s ease, opacity .3s ease;
+  }
+  .kahon:hover{ transform: translateY(-4px); box-shadow: 0 14px 24px rgba(0,0,0,.45), inset 0 0 0 3px rgba(0,0,0,.25); }
+  .kahon .lid-line{ position:absolute; top:30%; left:0; right:0; height:2px; background:rgba(0,0,0,.25); }
+  .kahon .num{
+    font-family:'Fraunces',serif; font-weight:700; font-size:clamp(1rem, min(4vw,4.5vh), 2rem);
+    color:var(--gold-2); background:var(--ink); width:2.1em; height:2.1em; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border:2px solid var(--gold); box-shadow:0 4px 10px rgba(0,0,0,.4);
+    flex-shrink:0;
+  }
+  .kahon.done{
+    opacity:.28; pointer-events:none; filter:grayscale(.6);
+    background: repeating-linear-gradient(45deg, #444 0 10px, #333 10px 20px);
+  }
+  .kahon.done .num{ background:#333; color:#999; border-color:#666; }
+  .kahon.skipped{
+    opacity:.4; pointer-events:none; filter:grayscale(.3);
+    background: repeating-linear-gradient(45deg, #2a3a4a 0 10px, #1f2c38 10px 20px);
+    border-color:#5c7488;
+  }
+  .kahon.skipped .num{ background:#243240; color:#8fa7ba; border-color:#5c7488; }
+  .kahon.hidden-src{ visibility:hidden; }
+
+  /* ============ ZOOM CARD (overlay) ============ */
+  #zoom-layer{
+    position:fixed; inset:0; z-index:50; pointer-events:none;
+  }
+  #zoom-backdrop{
+    position:fixed; inset:0; background:rgba(10,7,5,0); z-index:49;
+    transition:background .35s ease; pointer-events:none;
+  }
+  #zoom-backdrop.active{ background:rgba(10,7,5,.72); pointer-events:auto; }
+
+  .zoom-card{
+    position:fixed; z-index:51; border-radius:10px;
+    background: repeating-linear-gradient(45deg, var(--maroon) 0 10px, var(--maroon-2) 10px 20px);
+    border:2px solid var(--gold);
+    box-shadow: var(--shadow);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; pointer-events:auto;
+    transition: top .45s cubic-bezier(.2,.8,.2,1), left .45s cubic-bezier(.2,.8,.2,1),
+                width .45s cubic-bezier(.2,.8,.2,1), height .45s cubic-bezier(.2,.8,.2,1),
+                border-radius .45s ease, background .3s ease;
+  }
+  .zoom-card .num{
+    font-family:'Fraunces',serif; font-weight:700; font-size:2.4rem;
+    color:var(--gold-2); background:var(--ink); width:1.9em; height:1.9em; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border:3px solid var(--gold);
+  }
+  .zoom-card.opened{ background:var(--cream); cursor:default; padding:0; }
+  .zoom-card .card-face{
+    display:none; width:100%; height:100%; padding:clamp(20px,4vw,44px);
+    flex-direction:column; align-items:center; justify-content:center; text-align:center;
+    overflow-y:auto;
+  }
+  .zoom-card.opened .card-face.face-question{ display:flex; }
+  .zoom-card.opened.show-answer .card-face.face-question{ display:none; }
+  .zoom-card.opened.show-answer .card-face.face-answer{ display:flex; }
+
+  .tag{
+    font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--maroon); background:rgba(122,31,43,.1); border:1px solid rgba(122,31,43,.35);
+    padding:5px 14px; border-radius:999px; font-weight:700; margin-bottom:18px;
+  }
+  .question-text{
+    font-family:'Fraunces',serif; font-weight:600; font-size:clamp(1.1rem,2.6vw,1.7rem);
+    color:var(--ink); line-height:1.4; margin:0 0 30px; max-width:560px;
+  }
+  .answer-label{ font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--maroon); font-weight:700; margin-bottom:10px;}
+  .answer-text{
+    font-family:'Fraunces',serif; font-weight:900; font-size:clamp(1.6rem,4vw,2.6rem);
+    color:var(--maroon); margin:0 0 8px;
+  }
+  .orig-note{
+    font-size:.8rem; color:#8a7a5f; font-style:italic; margin:0 0 26px; max-width:520px; line-height:1.5;
+  }
+  .orig-note b{ font-style:normal; color:#a88a4a; font-weight:700; }
+  .card-buttons{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+  .btn-correct{
+    padding:14px 32px; font-size:.95rem; color:#fff;
+    background: linear-gradient(180deg, var(--green-ok), #2e5f3a);
+    box-shadow:0 8px 18px rgba(62,122,76,.35);
+  }
+  .btn-cancel{
+    padding:14px 32px; font-size:.95rem; color:var(--maroon);
+    background:#fff; border:2px solid var(--maroon) !important;
+  }
+  .btn-back{
+    padding:14px 36px; font-size:.95rem; color:var(--ink);
+    background: linear-gradient(180deg, var(--gold-2), var(--gold));
+    box-shadow:0 8px 18px rgba(228,181,74,.35);
+  }
+
+  .finished-banner{
+    flex:0 0 auto;
+    max-width:1100px; margin:0 auto clamp(8px,1.6vh,20px); width:100%; text-align:center;
+    background:rgba(62,122,76,.12); border:1px solid rgba(62,122,76,.4);
+    color:#a9d8b3; padding:clamp(8px,1.4vh,14px) 18px; border-radius:12px; font-size:.85rem;
+    display:none;
+  }
+  .finished-banner.show{ display:block; }
+
+  footer.credit{
+    flex:0 0 auto;
+    text-align:center; font-size:.68rem; color:#7d6c53; padding:clamp(3px,1vh,10px) 0;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .zoom-card, .kahon, .btn, .sun{ transition:none !important; animation:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="weave-frame"></div>
+
+<div class="app">
+
+  <!-- TITLE SCREEN -->
+  <section id="screen-title">
+    <div class="sun" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><g fill="none" stroke="#E4B54A" stroke-width="1">
+        <circle cx="50" cy="50" r="18"/>
+        <g id="rays"></g>
+      </g></svg>
+    </div>
+    <div class="title-card">
+      <div class="eyebrow" id="txt-eyebrow">Buwan ng Wika</div>
+      <h1 class="game-title"><span id="txt-title-main">Larong </span><span class="accent" id="txt-title-accent">Pangkaisipan</span></h1>
+      <p class="subtitle" id="txt-subtitle">Dalawampung kahon. Dalawampung hamon. Bugtong, salawikain, at mga tanong tungkol sa ating wika at kultura — nakatago sa likod ng bawat kahon.</p>
+      <button class="btn btn-primary" id="btn-start">Simulan ang Laro</button>
+      <div class="seal-note" id="txt-seal-note">Pindutin ang isang kahon para tingnan ang tanong</div>
+    </div>
+  </section>
+
+  <!-- BOX SELECTION SCREEN -->
+  <section id="screen-boxes">
+    <div class="boxes-header">
+      <h2 id="txt-choose-box">Piliin ang Kahon</h2>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span class="progress-pill" id="progress-pill">0 / 20 nasagutan</span>
+        <button class="btn btn-ghost" id="btn-reset">↺ I-reset</button>
+      </div>
+    </div>
+    <div class="finished-banner" id="finished-banner">🎉 Natapos mo na ang lahat ng kahon! Pindutin ang “I-reset” para maglaro muli.</div>
+    <div class="box-grid" id="box-grid"></div>
+  </section>
+
+  <footer class="credit" id="txt-footer">Larong Pangkaisipan &middot; Buwan ng Wika</footer>
+</div>
+
+<button id="btn-lang" type="button" aria-label="Switch language / Palitan ang wika">
+  <span id="lang-flag">🇬🇧</span> <span id="lang-label">English</span>
+</button>
+
+<div id="zoom-backdrop"></div>
+<div id="zoom-layer"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- DATA ----------
+  const QUESTIONS = [
+    { tag:"Bugtong", q:"Maliit pa si Nene, marunong nang manahi.", a:"Karayom",
+      tag_en:"Riddle", q_en:"Little Nene is small, yet already knows how to sew.", a_en:"Needle" },
+    { tag:"Ayusin ang Salawikain", q:"Ang taong nagigipit, sa itak ay kumakapit.", a:"Patalim",
+      tag_en:"Complete the Proverb", q_en:"A person backed into a corner will even cling to a blade.", a_en:"Blade / knife" },
+    { tag:"Kaalaman", q:"Kung ang Buwan ng Wika ay ipinagdiriwang tuwing Agosto, kailan naman ipinagdiriwang ang Araw ng Kalayaan?", a:"Hunyo 12",
+      tag_en:"Trivia", q_en:"If Language Month is celebrated every August, when is Independence Day celebrated?", a_en:"June 12" },
+    { tag:"Kaalaman", q:"Ano ang tawag sa pinakamaliit na yunit ng salita?", a:"Titik",
+      tag_en:"Trivia", q_en:"What do you call the smallest unit of a word?", a_en:"Letter" },
+    { tag:"Pagkakatulad", q:"Salawikain : Aral :: Bugtong : ________", a:"Palaisipan",
+      tag_en:"Analogy", q_en:"Proverb : Lesson :: Riddle : ________", a_en:"Puzzle" },
+    { tag:"Bugtong", q:"Kung kailan mo pinatay, saka pa humaba ang buhay.", a:"Kandila",
+      tag_en:"Riddle", q_en:"The more you kill it, the longer its life grows.", a_en:"Candle" },
+    { tag:"Ayusin ang Salawikain", q:"Habang manipis ang kumot, matutong mamaluktot", a:"Maikli",
+      tag_en:"Complete the Proverb", q_en:"While the blanket is thin, learn to curl yourself up.", a_en:"Short" },
+    { tag:"Kaalaman", q:"Tawag sa pinakamaliit na yunit ng pamahalaan.", a:"Baranggay",
+      tag_en:"Trivia", q_en:"The term for the smallest unit of local government.", a_en:"Barangay (village/district)" },
+    { tag:"Sino Ako?", q:"Ako ang nagsisilbing pagkakakilanlan ng isang bansa. Isa ako sa pinakamahalagang bahagi ng kultura. Sino ako?", a:"Wika",
+      tag_en:"Who Am I?", q_en:"I serve as the identity of a nation. I am one of the most important parts of culture. Who am I?", a_en:"Language" },
+    { tag:"Pagkakatulad", q:"Guro : Paaralan :: Doktor : ________", a:"Ospital",
+      tag_en:"Analogy", q_en:"Teacher : School :: Doctor : ________", a_en:"Hospital" },
+    { tag:"Bugtong", q:"Isang butil ng palay, sakop ang buong buhay.", a:"Mata",
+      tag_en:"Riddle", q_en:"One grain of rice, yet it covers a whole life.", a_en:"Eye" },
+    { tag:"Ayusin ang Salawikain", q:"Nasa iyo ang awa, nasa tao ang gawa.", a:"Diyos",
+      tag_en:"Complete the Proverb", q_en:"Mercy belongs to you, the deed belongs to man.", a_en:"God" },
+    { tag:"Bugtong", q:"Dalawang balon, hindi malingon.", a:"Tainga",
+      tag_en:"Riddle", q_en:"Two wells that can never look at each other.", a_en:"Ears" },
+    { tag:"Kaalaman", q:"Kung ang Orange ay Kahel, ano naman ang Green?", a:"Luntian",
+      tag_en:"Trivia", q_en:"If Orange is \"Kahel\" in Filipino, what is Green?", a_en:"Luntian (green)" },
+    { tag:"Ayusin ang Salawikain", q:"Matibay ang walis, palibhasa'y magkakasama.", a:"Nabibigkis",
+      tag_en:"Complete the Proverb", q_en:"The broom is strong because its strands are bundled together.", a_en:"Bound together" },
+    { tag:"Pagkakatulad", q:"Noli Me Tangere : Jose Rizal :: Florante at Laura : ________", a:"Francisco Balagtas",
+      tag_en:"Analogy", q_en:"Noli Me Tangere : Jose Rizal :: Florante at Laura : ________", a_en:"Francisco Balagtas" },
+    { tag:"Kaalaman", q:"Ano ang tawag sa pangkat ng mga salitang nagpapahayag ng buong diwa?", a:"Pangungusap",
+      tag_en:"Trivia", q_en:"What do you call a group of words that expresses a complete thought?", a_en:"Sentence" },
+    { tag:"Ayusin ang Salawikain", q:"Ang lumakad nang matulin, kung matinik ay masakit.", a:"Malalim",
+      tag_en:"Complete the Proverb", q_en:"One who walks briskly, if pricked by a thorn, feels it deeply.", a_en:"Deep" },
+    { tag:"Bugtong", q:"Hindi hari, hindi pari, ang suot ay sari-sari.", a:"Sampayan",
+      tag_en:"Riddle", q_en:"Not a king, not a priest, yet it wears all sorts of things.", a_en:"Clothesline" },
+    { tag:"Sino Ako?", q:"Uri ng panitikan na madalas tugma at talinhaga at madalas ay nagbibigay-aral. Sino ako?", a:"Salawikain",
+      tag_en:"Who Am I?", q_en:"A type of literature that often uses rhyme and metaphor, and often teaches a lesson. Who am I?", a_en:"Proverb" },
+  ];
+
+  // ---------- STATE ----------
+  // ---------- I18N ----------
+  const I18N = {
+    tl: {
+      eyebrow:"Buwan ng Wika",
+      titleMain:"Larong ",
+      titleAccent:"Pangkaisipan",
+      subtitle:"Dalawampung kahon. Dalawampung hamon. Bugtong, salawikain, at mga tanong tungkol sa ating wika at kultura — nakatago sa likod ng bawat kahon.",
+      startBtn:"Simulan ang Laro",
+      sealNote:"Pindutin ang isang kahon para tingnan ang tanong",
+      chooseBox:"Piliin ang Kahon",
+      resetBtn:"↺ I-reset",
+      finished:"🎉 Natapos mo na ang lahat ng kahon! Pindutin ang “I-reset” para maglaro muli.",
+      footer:"Larong Pangkaisipan · Buwan ng Wika",
+      showAnswer:"Ipakita ang Sagot",
+      cancel:"Bumalik",
+      backFinal:"Bumalik sa Pagpili ng Kahon",
+      answerLabel:"Sagot",
+      origLabel:"Orihinal",
+      progress:(done,total,skip)=> skip>0 ? `${done} / ${total} nasagutan · ${skip} nilaktawan` : `${done} / ${total} nasagutan`,
+      flag:"🇵🇭", label:"Tagalog"
+    },
+    en: {
+      eyebrow:"Language Month",
+      titleMain:"Filipino ",
+      titleAccent:"Word Game",
+      subtitle:"Twenty boxes. Twenty challenges. Riddles, proverbs, and questions about the Filipino language and culture — hidden behind every box.",
+      startBtn:"Start the Game",
+      sealNote:"Click a box to reveal the question",
+      chooseBox:"Choose a Box",
+      resetBtn:"↺ Reset",
+      finished:"🎉 You've completed all the boxes! Click “Reset” to play again.",
+      footer:"Filipino Word Game · Buwan ng Wika (Language Month)",
+      showAnswer:"Show Answer",
+      cancel:"Cancel",
+      backFinal:"Back to Box Selection",
+      answerLabel:"Answer",
+      origLabel:"Original Filipino",
+      progress:(done,total,skip)=> skip>0 ? `${done} / ${total} answered · ${skip} skipped` : `${done} / ${total} answered`,
+      flag:"🇬🇧", label:"English"
+    }
+  };
+  let lang = 'tl';
+  let order = [];          // shuffled indices into QUESTIONS, one per box position
+  let answered = [];        // boolean per box position (correctly viewed the answer)
+  let skipped = [];         // boolean per box position (cancelled without seeing the answer)
+  let busy = false;         // animation lock
+  let activeBoxEl = null;   // the grid box currently opened
+  let activePos = null;     // box position index
+  let openCard = null;      // the zoom-card currently showing a question/answer (for live lang switch)
+  let openCardPos = null;   // its box position
+
+  const screenTitle = document.getElementById('screen-title');
+  const screenBoxes = document.getElementById('screen-boxes');
+  const boxGrid = document.getElementById('box-grid');
+  const progressPill = document.getElementById('progress-pill');
+  const finishedBanner = document.getElementById('finished-banner');
+  const zoomLayer = document.getElementById('zoom-layer');
+  const zoomBackdrop = document.getElementById('zoom-backdrop');
+
+  const txtEyebrow = document.getElementById('txt-eyebrow');
+  const txtTitleMain = document.getElementById('txt-title-main');
+  const txtTitleAccent = document.getElementById('txt-title-accent');
+  const txtSubtitle = document.getElementById('txt-subtitle');
+  const btnStart = document.getElementById('btn-start');
+  const txtSealNote = document.getElementById('txt-seal-note');
+  const txtChooseBox = document.getElementById('txt-choose-box');
+  const btnReset = document.getElementById('btn-reset');
+  const txtFooter = document.getElementById('txt-footer');
+  const btnLang = document.getElementById('btn-lang');
+  const langFlag = document.getElementById('lang-flag');
+  const langLabel = document.getElementById('lang-label');
+
+  function refreshUIText(){
+    const t = I18N[lang];
+    txtEyebrow.textContent = t.eyebrow;
+    txtTitleMain.textContent = t.titleMain;
+    txtTitleAccent.textContent = t.titleAccent;
+    txtSubtitle.textContent = t.subtitle;
+    btnStart.textContent = t.startBtn;
+    txtSealNote.textContent = t.sealNote;
+    txtChooseBox.textContent = t.chooseBox;
+    btnReset.textContent = t.resetBtn;
+    finishedBanner.textContent = t.finished;
+    txtFooter.textContent = t.footer;
+    // language button shows the *other* language as the action to switch to
+    const other = lang === 'tl' ? I18N.en : I18N.tl;
+    langFlag.textContent = other.flag;
+    langLabel.textContent = other.label;
+    document.documentElement.lang = lang;
+    updateProgress();
+    // if a question/answer card is currently open, re-render it in the new language
+    if(openCard && openCardPos !== null){
+      renderCardFace(openCard, openCardPos, openCard.classList.contains('show-answer'));
+    }
+  }
+
+  btnLang.addEventListener('click', ()=>{
+    lang = (lang === 'tl') ? 'en' : 'tl';
+    refreshUIText();
+  });
+
+  function shuffledIndices(n){
+    const arr = Array.from({length:n}, (_,i)=>i);
+    for(let i=arr.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [arr[i],arr[j]] = [arr[j],arr[i]];
+    }
+    return arr;
+  }
+
+  function buildRays(){
+    const g = document.getElementById('rays');
+    let s = '';
+    for(let i=0;i<24;i++){
+      const angle = (i*15);
+      s += `<line x1="50" y1="20" x2="50" y2="4" transform="rotate(${angle} 50 50)"/>`;
+    }
+    g.innerHTML = s;
+  }
+  buildRays();
+  refreshUIText();
+
+  function initGame(){
+    order = shuffledIndices(QUESTIONS.length);
+    answered = new Array(QUESTIONS.length).fill(false);
+    skipped = new Array(QUESTIONS.length).fill(false);
+    renderGrid();
+    updateProgress();
+  }
+
+  function renderGrid(){
+    boxGrid.innerHTML = '';
+    for(let pos=0; pos<QUESTIONS.length; pos++){
+      const box = document.createElement('div');
+      box.className = 'kahon';
+      box.dataset.pos = pos;
+      box.innerHTML = `<div class="lid-line"></div><div class="num">${pos+1}</div>`;
+      box.addEventListener('click', ()=> onBoxClick(box, pos));
+      boxGrid.appendChild(box);
+    }
+  }
+
+  function updateProgress(){
+    const done = answered.filter(Boolean).length;
+    const skip = skipped.filter(Boolean).length;
+    progressPill.textContent = I18N[lang].progress(done, QUESTIONS.length, skip);
+    finishedBanner.classList.toggle('show', (done + skip) === QUESTIONS.length);
+  }
+
+  // ---------- SCREEN TRANSITIONS ----------
+  document.getElementById('btn-start').addEventListener('click', ()=>{
+    screenTitle.style.display = 'none';
+    screenBoxes.style.display = 'flex';
+    if(order.length === 0) initGame();
+  });
+
+  document.getElementById('btn-reset').addEventListener('click', ()=>{
+    if(busy) return;
+    initGame();
+  });
+
+  // ---------- BOX / ZOOM CARD LOGIC ----------
+  function onBoxClick(boxEl, pos){
+    if(busy || answered[pos] || skipped[pos]) return;
+    busy = true;
+    activeBoxEl = boxEl;
+    activePos = pos;
+
+    const rect = boxEl.getBoundingClientRect();
+    boxEl.classList.add('hidden-src');
+
+    const card = document.createElement('div');
+    card.className = 'zoom-card';
+    card.innerHTML = `<div class="num">${pos+1}</div>`;
+    card.style.top = rect.top + 'px';
+    card.style.left = rect.left + 'px';
+    card.style.width = rect.width + 'px';
+    card.style.height = rect.height + 'px';
+    zoomLayer.appendChild(card);
+    zoomLayer._card = card;
+
+    zoomBackdrop.classList.add('active');
+
+    // force reflow then animate to center-large
+    requestAnimationFrame(()=>{
+      const targetW = Math.min(window.innerWidth * 0.9, 620);
+      const targetH = Math.min(window.innerHeight * 0.8, 460);
+      const targetTop = (window.innerHeight - targetH)/2;
+      const targetLeft = (window.innerWidth - targetW)/2;
+      card.style.top = targetTop + 'px';
+      card.style.left = targetLeft + 'px';
+      card.style.width = targetW + 'px';
+      card.style.height = targetH + 'px';
+    });
+
+    let stage = 'closed'; // closed -> question -> answer
+    card.addEventListener('click', function onCardClick(e){
+      if(stage !== 'closed') return; // only the closed box responds to a plain click
+      if(e.target.closest('button')) return;
+      stage = 'question';
+      openCard = card;
+      openCardPos = pos;
+      renderCardFace(card, pos, false);
+    });
+
+    card.addEventListener('transitionend', function onEnd(e){
+      if(e.propertyName === 'width'){
+        busy = false;
+        card.removeEventListener('transitionend', onEnd);
+      }
+    });
+  }
+
+  function renderCardFace(card, pos, showAnswer){
+    const item = QUESTIONS[order[pos]];
+    const t = I18N[lang];
+    card.classList.add('opened');
+    card.classList.toggle('show-answer', showAnswer);
+
+    const tag = lang === 'en' ? item.tag_en : item.tag;
+    const qText = lang === 'en' ? item.q_en : item.q;
+    const aText = lang === 'en' ? item.a_en : item.a;
+    const origQNote = lang === 'en' ? `<p class="orig-note"><b>${t.origLabel}:</b> “${item.q}”</p>` : '';
+    const origANote = lang === 'en' ? `<p class="orig-note"><b>${t.origLabel}:</b> “${item.a}”</p>` : '';
+
+    card.innerHTML = `
+      <div class="card-face face-question">
+        <div class="tag">${tag}</div>
+        <p class="question-text">${qText}</p>
+        ${origQNote}
+        <div class="card-buttons">
+          <button class="btn btn-correct" id="btn-show-answer">${t.showAnswer}</button>
+          <button class="btn btn-cancel" id="btn-cancel">${t.cancel}</button>
+        </div>
+      </div>
+      <div class="card-face face-answer">
+        <div class="answer-label">${t.answerLabel}</div>
+        <p class="answer-text">${aText}</p>
+        ${origANote}
+        <div class="card-buttons">
+          <button class="btn btn-back" id="btn-back-final">${t.backFinal}</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('btn-show-answer').addEventListener('click', ()=>{
+      card.classList.add('show-answer');
+    });
+    document.getElementById('btn-cancel').addEventListener('click', ()=>{
+      closeCard(card, pos, 'skipped');
+    });
+    document.getElementById('btn-back-final').addEventListener('click', ()=>{
+      closeCard(card, pos, 'answered');
+    });
+  }
+
+  function closeCard(card, pos, mode){
+    if(busy) return;
+    busy = true;
+    const boxEl = boxGrid.querySelector(`.kahon[data-pos="${pos}"]`);
+    const rect = boxEl.getBoundingClientRect();
+
+    card.classList.remove('opened','show-answer');
+    card.innerHTML = `<div class="num">${pos+1}</div>`;
+
+    // force reflow
+    void card.offsetWidth;
+
+    card.style.top = rect.top + 'px';
+    card.style.left = rect.left + 'px';
+    card.style.width = rect.width + 'px';
+    card.style.height = rect.height + 'px';
+
+    zoomBackdrop.classList.remove('active');
+
+    card.addEventListener('transitionend', function onEnd(e){
+      if(e.propertyName === 'width'){
+        card.removeEventListener('transitionend', onEnd);
+        card.remove();
+        boxEl.classList.remove('hidden-src');
+        if(mode === 'answered'){
+          answered[pos] = true;
+          boxEl.classList.add('done');
+          updateProgress();
+        } else if(mode === 'skipped'){
+          skipped[pos] = true;
+          boxEl.classList.add('skipped');
+          updateProgress();
+        }
+        busy = false;
+        activeBoxEl = null;
+        activePos = null;
+        openCard = null;
+        openCardPos = null;
+      }
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
